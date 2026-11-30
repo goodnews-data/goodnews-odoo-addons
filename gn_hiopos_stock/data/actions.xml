@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
         <record id="action_server_1868" model="ir.actions.server">
-            <field name="name">hiopos_daytime_stock_slices</field>
+            <field name="name">[ARCHIVADA] hiopos_daytime_stock_slices</field>
             <field name="model_id" ref="point_of_sale.model_pos_session"/>
             <field name="state">code</field>
             <field name="code"><![CDATA[# ==========================================================================
