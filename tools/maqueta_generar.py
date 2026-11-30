@@ -22,6 +22,7 @@ import json
 import os
 import re
 import sys
+import time
 from xml.sax.saxutils import escape, quoteattr
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -762,11 +763,14 @@ for mod, s in summary.items():
     open(os.path.join(OUT, mod, "README.md"), "w", encoding="utf-8", newline="\n").write("\n".join(lines))
 
 md = ["# Maqueta de migración: todos los desarrollos como zips", "",
-      "Generado con `tools/maqueta_leer.py` (lee Odoo %s, solo lectura) y `tools/maqueta_generar.py`." % cache["env"], "",
+      "Generado con `tools/maqueta_leer.py` (lee Odoo %s, solo lectura) y `tools/maqueta_generar.py`. "
+      "Lectura del %s." % (cache["env"], time.strftime("%d/%m/%Y", time.localtime(os.path.getmtime(sys.argv[1])))), "",
       "Orden de instalación en una base nueva (Aplicaciones → Importar módulo, uno a uno):", "",
       "1. `gn_base`", "2. Los módulos ya migrados a mano: `gn_inventory_planner_base`, `gn_inventory_planner`, "
       "`gn_valijas_base`, `gn_valijas`, `gn_entregas_parciales_base`, `gn_entregas_parciales`, "
-      "`gn_purchase_account_rules`, `gn_vendor_transition_uom`, `gn_launch_planner`.", "3. Los de la maqueta, en este orden:", ""]
+      "`gn_purchase_account_rules`, `gn_vendor_transition_uom`, `gn_launch_planner`, `pos_combo_option_visibility`, "
+      "`pos_combo_option_pos_restriction` (los dos últimos solo son JavaScript del TPV: se instalan también en una "
+      "base que ya los tenga).", "3. Los de la maqueta, en este orden:", ""]
 md += ["   %d. `%s`: %s" % (n + 1, mod, summary[mod]["m"]["nombre"]) for n, mod in enumerate(order)]
 md += ["", "Después: pasar los datos de cada modelo (exportar de la base vieja e importar con los mismos nombres de "
        "campo), encender las acciones planificadas y revisar `maqueta_avisos.txt`.", ""]

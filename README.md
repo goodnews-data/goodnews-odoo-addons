@@ -22,8 +22,10 @@ migraciones sin rehacerlo a mano.
 | [`gn_entregas_parciales_base`](gn_entregas_parciales_base/) | 17.0 | Campos de entregas parciales. Solo para una base nueva o migrada. |
 | [`gn_purchase_account_rules`](gn_purchase_account_rules/) | 17.0 | Reglas contables de compra: cuenta de gasto e IVA por proveedor y producto en pedidos y facturas. En producción desde el 09/11/2026. Sirve igual para una base nueva. |
 | [`gn_launch_planner`](gn_launch_planner/) | 17.0 | Lanzamientos programados por fecha y hora (precios, TPV, categorías, combos, tarifas, nombres, archivar), con validación y Deshacer. Sustituye al «Planificador Master Data» de Studio (cron 168). Probado en test; la instalación en producción la hace Isabella. |
+| [`pos_combo_option_visibility`](pos_combo_option_visibility/) | 17.0 | TPV: el selector de opciones de combo respeta «Disponible en TPV». En producción (17.0.2.0.1). |
+| [`pos_combo_option_pos_restriction`](pos_combo_option_pos_restriction/) | 17.0 | TPV: oculta una opción de combo en las tiendas marcadas en «PdV» del producto. En producción (17.0.1.0.0). |
 
-## Maqueta de migración (27/11/2026)
+## Maqueta de migración (27/11/2026, regenerada el 30/11/2026)
 
 El resto de desarrollos de Studio están en módulos `gn_<desarrollo>_base` + `gn_<desarrollo>` generados
 automáticamente desde producción (solo lectura) con `tools/maqueta_leer.py` y `tools/maqueta_generar.py`,
