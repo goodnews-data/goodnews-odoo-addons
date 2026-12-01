@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- x_active: the ORM and the web client use it as the archive flag
+         (same as `active`), so the model gets Archive / Unarchive. -->
+    <record id="field_pos_custom_discount__x_active" model="ir.model.fields">
+        <field name="name">x_active</field>
+        <field name="model_id" ref="pos_custom_discounts.model_pos_custom_discount"/>
+        <field name="field_description">Active (archive)</field>
+        <field name="help">Unticked = archived: hidden from the list, the POS and GN Tools.</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+        <field name="store" eval="True"/>
+        <field name="copied" eval="True"/>
+    </record>
+
+    <!-- New discounts are created active. -->
+    <record id="default_pos_custom_discount__x_active" model="ir.default">
+        <field name="field_id" ref="field_pos_custom_discount__x_active"/>
+        <field name="json_value">true</field>
+    </record>
+
+    <!-- Existing discounts: the new column starts empty (NULL), which would read
+         as archived. Fill only the empty ones with SQL so write_date is not
+         touched (cron 166 selects discounts by write_date). Idempotent: safe to
+         run again on every module update. -->
+    <record id="action_init_pos_custom_discount_x_active" model="ir.actions.server">
+        <field name="name">GN Archivar: mark existing POS discounts as active</field>
+        <field name="model_id" ref="pos_custom_discounts.model_pos_custom_discount"/>
+        <field name="state">code</field>
+        <field name="code">env.cr.execute("UPDATE pos_custom_discount SET x_active = TRUE WHERE x_active IS NULL")
+env["pos.custom.discount"].invalidate_model(["x_active"])</field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_init_pos_custom_discount_x_active')]"/>
+</odoo>

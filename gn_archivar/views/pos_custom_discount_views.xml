@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form: "Archived" ribbon. -->
+    <record id="pos_custom_discount_form_archive" model="ir.ui.view">
+        <field name="name">pos.custom.discount.form.gn_archivar</field>
+        <field name="model">pos.custom.discount</field>
+        <field name="inherit_id" ref="pos_custom_discounts.pos_discount_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group[1]" position="before">
+                <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="x_active"/>
+                <field name="x_active" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- List: the field must be loaded for Archive / Unarchive. -->
+    <record id="pos_custom_discount_tree_archive" model="ir.ui.view">
+        <field name="name">pos.custom.discount.tree.gn_archivar</field>
+        <field name="model">pos.custom.discount</field>
+        <field name="inherit_id" ref="pos_custom_discounts.pos_discount_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="x_active" column_invisible="True"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Search: the model had none; adds the "Archived" filter. -->
+    <record id="pos_custom_discount_search_archive" model="ir.ui.view">
+        <field name="name">pos.custom.discount.search.gn_archivar</field>
+        <field name="model">pos.custom.discount</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="description"/>
+                <field name="available_in_pos"/>
+                <separator/>
+                <filter string="Archived" name="archived" domain="[('x_active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+</odoo>
