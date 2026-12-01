@@ -103,11 +103,17 @@ Probado en `goodnews-test` el 17/11/2026: instalación, actualización encima (n
 duplica campos ni pierde datos), los 11 tipos de cambio, Deshacer, un lanzamiento con
 error que no deja nada a medias, «Lanzar ya» y Duplicar.
 
+**En producción desde el 01/12/2026** (importado en 12 s, con las tiendas abiertas y sin
+incidencias): acción 1913, menú 1104, cron 205 «Lanzamientos programados: aplicar». El
+primer intento del 18/11 falló con «Operación no válida» y se deshizo entero; el
+reintento con el mismo zip entró sin problema, así que no era por tener las tiendas
+abiertas.
+
 ## Retirar el planificador viejo (Studio) sin romper Odoo
 
 No hay que tocar nada del módulo nuevo: los dos conviven sin problema.
 
-**Fase 1, el día de la instalación (reversible).**
+**Fase 1, el día de la instalación (reversible).** En prod: hecha el 01/12/2026 (0 fichas pendientes, cron 168 apagado).
 
 1. Comprueba que en el viejo no queden fichas *Pending* activas. En prod, el 17/11 solo
    había la #93, que está archivada.
@@ -116,7 +122,7 @@ No hay que tocar nada del módulo nuevo: los dos conviven sin problema.
    todo sigue ahí por si hace falta volver atrás.
 3. Usa el módulo nuevo una o dos semanas.
 
-**Fase 2, borrar el viejo.**
+**Fase 2, borrar el viejo.** En prod: pendiente (a partir de mediados de diciembre, con el OK de Isabella).
 
 El historial (206 lanzamientos) está exportado en `planificador_master_historial_prod.xlsx`.
 
