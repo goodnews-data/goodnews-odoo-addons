@@ -1,0 +1,19 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#57745b;">POS Combo Option Visibility</h2>
+        <h3 class="oe_slogan">The combo option selector respects “Available in POS”</h3>
+        <div class="oe_span12">
+            <p>In Odoo 17 the product grid hides products that are not available in the
+            Point of Sale, but the combo option selector only discards archived products.
+            Unticking <b>Available in POS</b> removed a product from the grid while it was
+            still offered inside a combo.</p>
+            <p>This module aligns both filters. There is nothing to configure: untick
+            <b>Available in POS</b> on the option product.</p>
+            <ul>
+                <li>Fails open: on any error the unfiltered list is returned.</li>
+                <li>Never empties a combo: if every option would be hidden, the original list is kept.</li>
+                <li>No state, no RPC, no server-side code.</li>
+            </ul>
+        </div>
+    </div>
+</section>

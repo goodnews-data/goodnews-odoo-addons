@@ -16,8 +16,8 @@ Depende de: `gn_hiopos_stock_base`, `point_of_sale`.
 
 **Acciones de servidor** (1)
 
-- hiopos_daytime_stock_slices (pos.session)
+- [ARCHIVADA] hiopos_daytime_stock_slices (pos.session)
 
 **Acciones planificadas (se instalan apagadas)** (1)
 
-- hiopos_daytime_stock_slices (en prod apagada, cada 2 minutes)
+- [ARCHIVADA] hiopos_daytime_stock_slices (en prod apagada, cada 2 minutes)

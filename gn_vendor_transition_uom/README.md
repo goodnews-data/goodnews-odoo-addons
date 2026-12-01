@@ -94,3 +94,8 @@ En **Producto → Compra**, por cada proveedor:
 | Acción de transición | `ir.actions.server` 1926 |
 
 El código de las acciones es copia exacta de test (verificado).
+
+
+## Cambios
+
+- **17.0.1.1.0 (30/11/2026):** las columnas «Transition» y «Udm Transición» salen también en la pestaña Compra de la ficha del producto. En las bases de GoodNews esa pestaña no usa la lista estándar de proveedores sino una lista propia de Studio («Vendor Information»), y ahí no aparecían (petición #18). La vista nueva (`views/product_template_views.xml`) hereda de esa personalización de Studio: en una base sin ella, quita ese fichero del manifiesto.

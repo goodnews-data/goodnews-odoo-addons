@@ -4,7 +4,7 @@
             <field name="name">Store Operations</field>
             <field name="parent_id" ref="website_slides.website_slides_menu_configuration"/>
             <field name="sequence" eval="3"/>
-            <field name="active" eval="True"/>
+            <field name="active" eval="False"/>
             <field name="action" ref="base.action_open_website"/>
         </record>
 
@@ -12,7 +12,7 @@
             <field name="name">App Tour</field>
             <field name="parent_id" ref="menu_1094"/>
             <field name="sequence" eval="1"/>
-            <field name="active" eval="True"/>
+            <field name="active" eval="False"/>
             <field name="action" ref="action_window_1848"/>
         </record>
 
@@ -20,7 +20,7 @@
             <field name="name">Tour step</field>
             <field name="parent_id" ref="menu_1094"/>
             <field name="sequence" eval="2"/>
-            <field name="active" eval="True"/>
+            <field name="active" eval="False"/>
             <field name="action" ref="action_window_1849"/>
         </record>
 </odoo>
