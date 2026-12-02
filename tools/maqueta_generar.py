@@ -131,6 +131,8 @@ for dev_id, migrated in devs:
                 continue
             if real_xmlids(model, i):
                 continue   # it comes from a real module (gn_*, quality...): nothing to carry
+            if model == "ir.model.fields" and r["model"].startswith("x_") and real_xmlids("ir.model", r["model_id"][0]):
+                continue   # field of a custom model created by a real module (gn_launch_planner): it has no xml id
             if model == "ir.ui.view":
                 if r["model"] not in custom_model_owner:
                     continue   # Studio customisation of a standard view -> gn_studio_vistas
@@ -784,7 +786,8 @@ md = ["# Maqueta de migración: todos los desarrollos como zips", "",
       "Orden de instalación en una base nueva (Aplicaciones → Importar módulo, uno a uno):", "",
       "1. `gn_base`", "2. Los módulos ya migrados a mano: `gn_inventory_planner_base`, `gn_inventory_planner`, "
       "`gn_valijas_base`, `gn_valijas`, `gn_entregas_parciales_base`, `gn_entregas_parciales`, "
-      "`gn_purchase_account_rules`, `gn_vendor_transition_uom`, `gn_launch_planner`, `pos_combo_option_visibility`, "
+      "`gn_purchase_account_rules`, `gn_vendor_transition_uom`, `gn_launch_planner`, `gn_charms_pos_stock` (necesita "
+      "antes `gn_pos_config_base`), `pos_combo_option_visibility`, "
       "`pos_combo_option_pos_restriction` (los dos últimos solo son JavaScript del TPV: se instalan también en una "
       "base que ya los tenga).", "3. Los de la maqueta, en este orden:", ""]
 md += ["   %d. `%s`: %s" % (n + 1, mod, summary[mod]["m"]["nombre"]) for n, mod in enumerate(order)]

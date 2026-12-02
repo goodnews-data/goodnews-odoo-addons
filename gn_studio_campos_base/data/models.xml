@@ -17,6 +17,23 @@
             <field name="selection_ids" eval="[Command.create({'value': 'CAIXABANK', 'name': 'CAIXABANK', 'sequence': 0})]"/>
         </record>
 
+        <record id="field_common_product_image_ept__x_studio_foto_pos" model="ir.model.fields">
+            <field name="name">x_studio_foto_pos</field>
+            <field name="model_id" ref="common_connector_library.model_common_product_image_ept"/>
+            <field name="field_description">Foto TPV</field>
+            <field name="ttype">boolean</field>
+            <field name="state">manual</field>
+            <field name="required" eval="False"/>
+            <field name="readonly" eval="False"/>
+            <field name="index" eval="False"/>
+            <field name="copied" eval="True"/>
+            <field name="store" eval="True"/>
+            <field name="translate" eval="False"/>
+            <field name="sanitize" eval="False"/>
+            <field name="group_expand" eval="False"/>
+            <field name="help">Marca la imagen que muestra el punto de venta (goodnews.tools/caja) para este producto.</field>
+        </record>
+
         <record id="field_event_event__x_studio_additional_event_information" model="ir.model.fields">
             <field name="name">x_studio_additional_event_information</field>
             <field name="model_id" ref="event.model_event_event"/>
@@ -276,6 +293,24 @@
             <field name="sanitize" eval="False"/>
             <field name="group_expand" eval="False"/>
             <field name="selection_ids" eval="[Command.create({'value': 'Spain', 'name': 'Spain', 'sequence': 0}), Command.create({'value': 'France', 'name': 'France', 'sequence': 1}), Command.create({'value': 'Netherlands', 'name': 'Netherlands', 'sequence': 2})]"/>
+        </record>
+
+        <record id="field_loyalty_program__x_studio_color" model="ir.model.fields">
+            <field name="name">x_studio_color</field>
+            <field name="model_id" ref="loyalty.model_loyalty_program"/>
+            <field name="field_description">Color</field>
+            <field name="ttype">selection</field>
+            <field name="state">manual</field>
+            <field name="required" eval="False"/>
+            <field name="readonly" eval="False"/>
+            <field name="index" eval="False"/>
+            <field name="copied" eval="True"/>
+            <field name="store" eval="True"/>
+            <field name="translate" eval="False"/>
+            <field name="sanitize" eval="False"/>
+            <field name="group_expand" eval="False"/>
+            <field name="help">Color con el que el punto de venta muestra al cliente de este programa al escanear su tarjeta.</field>
+            <field name="selection_ids" eval="[Command.create({'value': 'verde', 'name': 'Verde (GoodCard)', 'sequence': 0}), Command.create({'value': 'rosa', 'name': 'Rosa (Influencers)', 'sequence': 1}), Command.create({'value': 'naranja', 'name': 'Naranja (GoodCrew)', 'sequence': 2}), Command.create({'value': 'mostaza', 'name': 'Mostaza', 'sequence': 3}), Command.create({'value': 'arcilla', 'name': 'Arcilla', 'sequence': 4}), Command.create({'value': 'azul', 'name': 'Azul', 'sequence': 5})]"/>
         </record>
 
         <record id="field_product_template__x_studio_kcal" model="ir.model.fields">

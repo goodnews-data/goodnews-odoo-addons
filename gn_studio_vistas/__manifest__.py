@@ -10,6 +10,7 @@
     "depends": [
         "account",
         "base",
+        "common_connector_library",
         "documents",
         "event",
         "gn_pos_correcciones",

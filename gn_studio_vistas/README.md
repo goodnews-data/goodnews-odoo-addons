@@ -8,11 +8,11 @@ Cambios hechos con Studio en vistas estándar de Odoo (formularios, listas, bús
 
 Solo en una base **sin** este desarrollo (nueva o migrada). En las bases actuales de GoodNews (test y producción) ya existe con Studio y la instalación fallaría por nombres duplicados.
 
-Depende de: `account`, `base`, `documents`, `event`, `gn_pos_correcciones`, `gn_roturas_encuestas`, `goodnews`, `helpdesk`, `hr_attendance`, `maintenance`, `point_of_sale`, `pos_custom_discounts`, `pos_preparation_display`, `product`, `purchase`, `quality_control`, `stock`, `survey`.
+Depende de: `account`, `base`, `common_connector_library`, `documents`, `event`, `gn_pos_correcciones`, `gn_roturas_encuestas`, `goodnews`, `helpdesk`, `hr_attendance`, `maintenance`, `point_of_sale`, `pos_custom_discounts`, `pos_preparation_display`, `product`, `purchase`, `quality_control`, `stock`, `survey`.
 
 ## Qué contiene
 
-**Vistas** (45)
+**Vistas** (47)
 
 - Odoo Studio: hr.attendance.form customization (hr.attendance)
 - Odoo Studio: survey.user_input.view.form customization (survey.user_input)
@@ -59,3 +59,5 @@ Depende de: `account`, `base`, `documents`, `event`, `gn_pos_correcciones`, `gn_
 - GoodNews: KCAL (search) (product.template)
 - Default search view for ir.model(1462,) (pos.combo)
 - Odoo Studio: Default search view for ir.model(1462,) customization (pos.combo)
+- Odoo Studio: common.product.image.ept.form customization (common.product.image.ept)
+- Odoo Studio: loyalty.program.view.form customization (loyalty.program)

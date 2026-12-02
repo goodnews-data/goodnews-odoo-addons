@@ -10,9 +10,11 @@
     "depends": [
         "account",
         "base",
+        "common_connector_library",
         "event",
         "gn_studio_modelos_base",
         "hr_attendance",
+        "loyalty",
         "product",
         "survey"
     ],

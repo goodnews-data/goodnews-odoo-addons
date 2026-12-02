@@ -1634,4 +1634,24 @@
   </xpath>
 </data></field>
         </record>
+
+        <record id="view_6546" model="ir.ui.view">
+            <field name="name">Odoo Studio: common.product.image.ept.form customization</field>
+            <field name="model">common.product.image.ept</field>
+            <field name="inherit_id" ref="common_connector_library.view_common_product_image_ept_form"/>
+            <field name="priority" eval="99"/>
+            <field name="mode">extension</field>
+            <field name="active" eval="True"/>
+            <field name="arch" type="xml"><data><xpath expr="//field[@name='url']" position="after"><label for="x_studio_foto_pos" string="Foto TPV"/><field name="x_studio_foto_pos"/><br/></xpath></data></field>
+        </record>
+
+        <record id="view_6547" model="ir.ui.view">
+            <field name="name">Odoo Studio: loyalty.program.view.form customization</field>
+            <field name="model">loyalty.program</field>
+            <field name="inherit_id" ref="goodnews.loyalty_program_view_form_th"/>
+            <field name="priority" eval="99"/>
+            <field name="mode">extension</field>
+            <field name="active" eval="True"/>
+            <field name="arch" type="xml"><data><xpath expr="//field[@name='internal_code']" position="after"><field name="x_studio_color"/></xpath></data></field>
+        </record>
 </odoo>

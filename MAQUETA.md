@@ -1,6 +1,6 @@
 # Maqueta de migración: todos los desarrollos como zips
 
-Generado con `tools/maqueta_leer.py` (lee Odoo prod, solo lectura) y `tools/maqueta_generar.py`. Lectura del 30/11/2026.
+Generado con `tools/maqueta_leer.py` (lee Odoo prod, solo lectura) y `tools/maqueta_generar.py`. Lectura del 02/12/2026.
 
 Orden de instalación en una base nueva (Aplicaciones → Importar módulo, uno a uno):
 
