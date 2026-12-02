@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Exact copy of prod server action 1918 (read 02/12/2026). -->
+<odoo>
+    <record id="action_validate_approve_quality" model="ir.actions.server">
+        <field name="name">Validar y aprobar calidad</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_view_types">form,list</field>
+        <field name="state">code</field>
+        <field name="groups_id" eval="[(6, 0, [ref('gn_recepcion_calidad.group_qc_autoapprove')])]"/>
+        <field name="code"><![CDATA[# Approve pending quality checks, then validate the receipt.
+# Only members of the action's allowed group can run it (enforced by Odoo).
+receipts = records.filtered(
+    lambda p: p.picking_type_code == 'incoming' and p.state not in ('done', 'cancel'))
+if not receipts:
+    raise UserError("Esta acción solo sirve para recepciones abiertas.")
+
+for picking in receipts:
+    pending = picking.check_ids.filtered(lambda c: c.quality_state == 'none')
+    if pending:
+        pending.do_pass()
+        picking.message_post(
+            body="Control de calidad aprobado automáticamente al validar, por %s (%s control(es))."
+                 % (env.user.name, len(pending)),
+            subtype_xmlid='mail.mt_note')
+
+res = receipts.button_validate()
+if res is not True:
+    action = res
+]]></field>
+    </record>
+</odoo>

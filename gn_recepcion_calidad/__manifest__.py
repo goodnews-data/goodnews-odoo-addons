@@ -2,7 +2,7 @@
 {
     "name": "GoodNews · Recepciones: hoja de control de calidad",
     "summary": "Hoja «Recepción» del control de calidad con fotos de incidencias, y qué recepciones ve cada usuario.",
-    "version": "17.0.1.0.0",
+    "version": "17.0.1.1.0",
     "category": "Productivity",
     "author": "Isabella Maffi",
     "website": "https://github.com/goodnews-data/goodnews-odoo-addons/tree/main/gn_recepcion_calidad",
@@ -15,8 +15,11 @@
         "stock"
     ],
     "data": [
+        "security/qc_autoapprove.xml",
         "data/actions.xml",
+        "data/qc_autoapprove_action.xml",
         "views/views.xml",
+        "views/qc_autoapprove_views.xml",
         "security/rules.xml"
     ],
     "application": True,
