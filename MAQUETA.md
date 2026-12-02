@@ -5,7 +5,7 @@ Generado con `tools/maqueta_leer.py` (lee Odoo prod, solo lectura) y `tools/maqu
 Orden de instalación en una base nueva (Aplicaciones → Importar módulo, uno a uno):
 
 1. `gn_base`
-2. Los módulos ya migrados a mano: `gn_inventory_planner_base`, `gn_inventory_planner`, `gn_valijas_base`, `gn_valijas`, `gn_entregas_parciales_base`, `gn_entregas_parciales`, `gn_purchase_account_rules`, `gn_vendor_transition_uom`, `gn_launch_planner`, `pos_combo_option_visibility`, `pos_combo_option_pos_restriction` (los dos últimos solo son JavaScript del TPV: se instalan también en una base que ya los tenga).
+2. Los módulos ya migrados a mano: `gn_inventory_planner_base`, `gn_inventory_planner`, `gn_valijas_base`, `gn_valijas`, `gn_entregas_parciales_base`, `gn_entregas_parciales`, `gn_purchase_account_rules`, `gn_vendor_transition_uom`, `gn_launch_planner`, `gn_charms_pos_stock` (necesita antes `gn_pos_config_base`), `pos_combo_option_visibility`, `pos_combo_option_pos_restriction` (los dos últimos solo son JavaScript del TPV: se instalan también en una base que ya los tenga).
 3. Los de la maqueta, en este orden:
 
    1. `gn_alergenos_base`: Alérgenos
