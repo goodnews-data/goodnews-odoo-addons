@@ -1,4 +1,4 @@
-# gn_archivar (17.0.1.0.0)
+# gn_archivar (17.0.1.1.0)
 
 **Qué hace:** añade **Archivar / Desarchivar** y el filtro **«Archived»** a modelos que no los traen.
 
@@ -27,7 +27,8 @@ Depende de `pos_custom_discounts` (Webkul).
 
 ## Historial
 
-- **17.0.1.0.0 (01/12/2026):** `pos.custom.discount`. Instalado y probado en **test** (183 descuentos activos después de instalar, archivar y desarchivar comprobados, `write_date` intacto). Prod: pendiente.
+- **17.0.1.0.0 (01/12/2026):** `pos.custom.discount`. Instalado y probado en **test** (183 descuentos activos después de instalar, archivar y desarchivar comprobados, `write_date` intacto).
+- **17.0.1.1.0 (02/12/2026):** traducciones en español, francés y catalán (`i18n/`): cinta y filtro «Archivado», campo «Activo (archivar)». Antes salían en inglés. Instalado en test y en **producción** el 02/12/2026 (185/185 descuentos activos, `write_date` intacto).
 
 ## Añadir otro modelo
 

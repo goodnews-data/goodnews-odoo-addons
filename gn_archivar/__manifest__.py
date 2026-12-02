@@ -18,7 +18,7 @@ Every existing record stays active on install, so nothing changes until someone
 archives a record. An archived record disappears everywhere: list views, the
 POS and any integration that reads the model (GN Tools).
 """,
-    "version": "17.0.1.0.0",
+    "version": "17.0.1.1.0",
     "author": "Isabella Maffi",
     "website": "https://github.com/goodnews-data/goodnews-odoo-addons/tree/main/gn_archivar",
     "license": "LGPL-3",
