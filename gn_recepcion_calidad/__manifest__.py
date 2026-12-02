@@ -12,6 +12,7 @@
         "gn_recepcion_calidad_base",
         "gn_studio_grupos",
         "quality",
+        "quality_control",
         "stock"
     ],
     "data": [
