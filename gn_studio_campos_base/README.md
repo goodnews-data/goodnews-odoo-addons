@@ -8,13 +8,14 @@ Campos creados con Studio en modelos de Odoo que el mapa del Manual no asigna a 
 
 Solo en una base **sin** este desarrollo (nueva o migrada). En las bases actuales de GoodNews (test y producción) ya existe con Studio y la instalación fallaría por nombres duplicados.
 
-Depende de: `account`, `base`, `event`, `gn_studio_modelos_base`, `hr_attendance`, `product`, `survey`.
+Depende de: `account`, `base`, `common_connector_library`, `event`, `gn_studio_modelos_base`, `hr_attendance`, `loyalty`, `product`, `survey`.
 
 ## Qué contiene
 
-**Campos** (33)
+**Campos** (35)
 
 - account.move.x_studio_banco_previsin_de_pago (Banco Prevision de Pago, selection)
+- common.product.image.ept.x_studio_foto_pos (Foto TPV, boolean)
 - event.event.x_studio_additional_event_information (X Studio Additional Event Information, text)
 - event.event.x_studio_attachment_1 (Attachment 1, binary)
 - event.event.x_studio_attachment_1_filename (Filename for x_studio_binary_field_8e5_1j1ig6n1t, char)
@@ -31,6 +32,7 @@ Depende de: `account`, `base`, `event`, `gn_studio_modelos_base`, `hr_attendance
 - event.event.x_studio_type_of_event (Type of Event, selection)
 - hr.attendance.x_studio_reasons_of_stay (Reasons of stay, char)
 - hr.attendance.x_studio_selection_field_5d1_1ir7hsp6o (Working Location, selection)
+- loyalty.program.x_studio_color (Color, selection)
 - product.template.x_studio_kcal (KCAL (whole product), integer)
 - product.template.x_studio_vida_util_abierto (Open shelf life (days), integer)
 - res.partner.x_studio_portal_duplicate_control (Portal Duplicate Control, char)
@@ -47,3 +49,11 @@ Depende de: `account`, `base`, `event`, `gn_studio_modelos_base`, `hr_attendance
 - event.event.x_studio_staff_involved (Staff Involved, many2many)
 - res.partner.x_studio_salesperson (Salesperson, many2one)
 - survey.user_input.x_studio_one2many_field_882_1j1i873v6 (Nuevas líneas, one2many)
+
+<!-- a mano: tools/maqueta_generar.py conserva desde aquí hasta el final al regenerar -->
+## Campos de la caja de GN Tools (02/12/2026)
+
+`loyalty.program.x_studio_color` y `common.product.image.ept.x_studio_foto_pos` se crearon el 02/12/2026 por XML-RPC (como Studio, pero sin identificador externo) para la caja de GN Tools (`goodnews.tools/caja`), que los lee si existen. Sus vistas están en `gn_studio_vistas` (formulario del programa de fidelización, detrás de «Código interno», y diálogo «Crear Product Images» de Emipro). En producción: campos 48834 y 48832, vistas 6547 y 6546.
+
+- `x_studio_color` necesita `loyalty` (y la vista, el módulo `goodnews`); `x_studio_foto_pos` necesita `common_connector_library` (Emipro).
+- **Datos a pasar en la migración:** el color de cada programa (en prod: 4 GoodCard = verde; 5, 7, 8, 9 y 28, influencers = rosa; 48 GoodNews - Employees = naranja) y la marca «Foto TPV» de las imágenes de producto.

@@ -26,7 +26,7 @@ migraciones sin rehacerlo a mano.
 | [`pos_combo_option_visibility`](pos_combo_option_visibility/) | 17.0 | TPV: el selector de opciones de combo respeta «Disponible en TPV». En producción (17.0.2.0.1). |
 | [`pos_combo_option_pos_restriction`](pos_combo_option_pos_restriction/) | 17.0 | TPV: oculta una opción de combo en las tiendas marcadas en «PdV» del producto. En producción (17.0.1.0.0). |
 
-## Maqueta de migración (27/11/2026, regenerada el 30/11/2026)
+## Maqueta de migración (27/11/2026, regenerada el 30/11 y el 02/12/2026)
 
 El resto de desarrollos de Studio están en módulos `gn_<desarrollo>_base` + `gn_<desarrollo>` generados
 automáticamente desde producción (solo lectura) con `tools/maqueta_leer.py` y `tools/maqueta_generar.py`,

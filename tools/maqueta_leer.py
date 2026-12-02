@@ -58,7 +58,10 @@ def fetch(model, ids):
     if ids:
         for r in X(model, "read", ids, fields=readable(model)):
             bucket[str(r["id"])] = r
-    return [bucket[str(i)] for i in ids]
+    gone = [i for i in ids if str(i) not in bucket]
+    if gone:   # deleted since the map was written (e.g. Studio menus of a development migrated by hand)
+        print("  %s: ya no existen %s" % (model, sorted(gone)))
+    return [bucket[str(i)] for i in ids if str(i) in bucket]
 
 
 def process(dev_id, nombre, descripcion, piezas):
@@ -104,6 +107,7 @@ def process(dev_id, nombre, descripcion, piezas):
         menus = fetch("ir.ui.menu", parents)
     for model, ids in want.items():
         fetch(model, ids)
+    want = {m: {i for i in ids if str(i) in cache["records"].get(m, {})} for m, ids in want.items()}
     # Fixed selection values written by server actions
     sel_vals = {a["selection_value"][0] for a in cache["records"].get("ir.actions.server", {}).values()
                 if a["id"] in want.get("ir.actions.server", set()) and a.get("selection_value")}
@@ -141,8 +145,15 @@ if loose_fields:
 # Studio views of no development
 studio_views = X("ir.model.data", "search_read",
                  [("module", "=", "studio_customization"), ("model", "=", "ir.ui.view")], fields=["res_id"])
+studio_ids = {r["res_id"] for r in studio_views}
+# Studio-style customisations created by XML-RPC (02/12/2026: x_studio_color, x_studio_foto_pos)
+# have the Studio name but no xml id at all: take them too
+named = X("ir.ui.view", "search", [("name", "=like", "Odoo Studio:%")])
+with_xmlid = {r["res_id"] for r in X("ir.model.data", "search_read",
+                                     [("model", "=", "ir.ui.view"), ("res_id", "in", named)], fields=["res_id"])}
+studio_ids |= set(named) - with_xmlid
 assigned = {i for d in cache["devs"].values() for i in d["piezas"].get("ir.ui.view", [])}
-loose = sorted({r["res_id"] for r in studio_views} - assigned)
+loose = sorted(studio_ids - assigned)
 fetch("ir.ui.view", loose)
 cache["vistas_studio_sueltas"] = loose
 print("vistas de Studio sin desarrollo:", len(loose))
