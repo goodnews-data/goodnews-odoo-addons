@@ -46,6 +46,14 @@ YA_LOGIC = {"planificador-inventario": "gn_inventory_planner", "validacion-difer
 # Custom groups already created by gn_base (same name)
 GROUP_MAP = {"Inventory / Supply": "gn_base.group_supply", "Dashboard / Data": "gn_base.group_data"}
 NOMBRE_MODULO = {"modelos-sueltos": "gn_studio_modelos", "campos-sueltos": "gn_studio_campos"}
+# Files written by hand inside a generated module: kept in the manifest when regenerating.
+# "after": data file -> the generated file it goes after ("" = first). The README keeps
+# everything from README_MARK on.
+HAND = {"gn_recepcion_calidad": {
+    "version": "17.0.1.1.0", "deps": ["quality_control"],
+    "after": {"security/qc_autoapprove.xml": "", "data/qc_autoapprove_action.xml": "data/actions.xml",
+              "views/qc_autoapprove_views.xml": "views/views.xml"}}}
+README_MARK = "<!-- a mano:"
 
 BASE_KINDS = ("ir.model", "ir.model.fields", "ir.model.access")
 LOGIC_KINDS = ("base.automation", "ir.actions.server", "ir.actions.act_window", "ir.actions.act_url", "ir.ui.view",
@@ -683,7 +691,11 @@ for mod in sorted(modules):
     if "data/models.xml" in files and "security/access.xml" in files:
         order = ["data/models.xml", "security/access.xml"] + order[2:]
     data = [f for f in order if f in files]
-    deps = sorted(d for d in cx.deps if d != mod) or ["base"]
+    hand = HAND.get(mod, {})
+    for f, prev in hand.get("after", {}).items():
+        assert os.path.isfile(os.path.join(OUT, mod, f)), "hand-written file missing: %s/%s" % (mod, f)
+        data.insert(data.index(prev) + 1 if prev in data else (0 if prev == "" else len(data)), f)
+    deps = sorted({d for d in cx.deps if d != mod} | set(hand.get("deps", []))) or ["base"]
     summary[mod] = {"deps": deps, "lists": lists, "unres": cx.unres, "m": m}
     path = os.path.join(OUT, mod)
     for rel, content in files.items():
@@ -694,7 +706,7 @@ for mod in sorted(modules):
     manifest = {
         "name": title,
         "summary": m["descripcion"],
-        "version": VERSION,
+        "version": hand.get("version", VERSION),
         "category": "Hidden/Tools" if m["base"] else "Productivity",
         "author": "Isabella Maffi",
         "website": REPO + mod,
@@ -760,7 +772,11 @@ for mod, s in summary.items():
                   "control QCP00001.", ""]
     if s["unres"]:
         lines += ["## Revisar a mano", ""] + ["- " + u for u in s["unres"]] + [""]
-    open(os.path.join(OUT, mod, "README.md"), "w", encoding="utf-8", newline="\n").write("\n".join(lines))
+    readme = os.path.join(OUT, mod, "README.md")
+    old = open(readme, encoding="utf-8").read() if os.path.isfile(readme) else ""
+    if README_MARK in old:   # hand-written tail
+        lines += [old[old.index(README_MARK):].rstrip("\n"), ""]
+    open(readme, "w", encoding="utf-8", newline="\n").write("\n".join(lines))
 
 md = ["# Maqueta de migración: todos los desarrollos como zips", "",
       "Generado con `tools/maqueta_leer.py` (lee Odoo %s, solo lectura) y `tools/maqueta_generar.py`. "
