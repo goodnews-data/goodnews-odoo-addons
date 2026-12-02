@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copy of prod view 6545 (stock.picking.form.gn.qc.autoapprove), read 02/12/2026. -->
+<odoo>
+    <record id="view_picking_form_qc_autoapprove" model="ir.ui.view">
+        <field name="name">stock.picking.form.gn.qc.autoapprove</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="priority" eval="99"/>
+        <field name="arch" type="xml">
+            <data>
+  <!-- Group members: on receipts with pending QC, 'Validar y aprobar calidad' replaces 'Validar'.
+       Non-members keep the original buttons untouched. -->
+  <xpath expr="//header/button[@name='button_validate'][@class='oe_highlight']" position="attributes">
+    <attribute name="groups">!gn_recepcion_calidad.group_qc_autoapprove</attribute>
+  </xpath>
+  <xpath expr="//header/button[@name='button_validate'][@class='oe_highlight']" position="after">
+    <button name="button_validate" string="Validar" type="object" class="oe_highlight" data-hotkey="v" groups="gn_recepcion_calidad.group_qc_autoapprove" invisible="state in ('draft', 'confirmed', 'done', 'cancel') or (picking_type_code == 'incoming' and quality_check_todo)"/>
+    <button string="Validar y aprobar calidad" name="%(gn_recepcion_calidad.action_validate_approve_quality)d" type="action" icon="fa-check-circle" class="oe_highlight" groups="gn_recepcion_calidad.group_qc_autoapprove" data-hotkey="v" invisible="not (picking_type_code == 'incoming' and quality_check_todo) or state in ('draft', 'done', 'cancel')"/>
+  </xpath>
+  <xpath expr="//header/button[@name='button_validate'][@class='o_btn_validate']" position="attributes">
+    <attribute name="groups">!gn_recepcion_calidad.group_qc_autoapprove</attribute>
+  </xpath>
+  <xpath expr="//header/button[@name='button_validate'][@class='o_btn_validate']" position="after">
+    <button name="button_validate" string="Validar" type="object" class="o_btn_validate" data-hotkey="v" groups="gn_recepcion_calidad.group_qc_autoapprove" invisible="state in ('waiting', 'assigned', 'done', 'cancel') or (picking_type_code == 'incoming' and quality_check_todo)"/>
+  </xpath>
+            </data>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- «Validar y aprobar calidad» (02/12/2026). In the current bases it was created by hand
+     (prod: group 180, xmlid gn_custom.group_qc_autoapprove). Members are added in Odoo, never here. -->
+<odoo>
+    <record id="group_qc_autoapprove" model="res.groups">
+        <field name="name">Calidad: aprobación automática al validar</field>
+        <field name="implied_ids" eval="[(4, ref('quality.group_quality_user'))]"/>
+    </record>
+</odoo>
