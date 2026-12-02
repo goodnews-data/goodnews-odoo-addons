@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================================
+         Charms: restrict each charm on the OPEN points of sale
+         (pos.config.x_studio_open) whose whole warehouse has no stock.
+         Copy of the prod server action 1915 (01/12/2026); only change: the
+         POS category and the companies come from system parameters, with
+         today's values as default.
+         Needs the Studio field pos.config.x_studio_open (in the 2026 base it
+         already exists; in a new base it comes with gn_pos_config_base).
+         ============================================================ -->
+    <record id="action_restrict" model="ir.actions.server">
+        <field name="name">Charms: restringir PdV según stock</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+# Charms (POS category, default 331): restrict each product on the OPEN points of sale
+# (pos.config.x_studio_open) where the whole warehouse has no stock (sum <= 0).
+# Open POS with stock and every closed POS stay unrestricted.
+ICP = env['ir.config_parameter'].sudo()
+COMPANIES = [int(x) for x in (ICP.get_param('gn_charms_pos_stock.company_ids') or '1,7,8,12').split(',') if x.strip()]
+POS_CATEG = int(ICP.get_param('gn_charms_pos_stock.pos_categ_id') or 331)
+ctx = dict(env.context, allowed_company_ids=COMPANIES)
+products = env['product.template'].with_context(ctx).search(
+    [('available_in_pos', '=', True), ('pos_categ_ids', 'in', [POS_CATEG])])
+open_cfgs = env['pos.config'].with_context(ctx).search(
+    [('company_id', 'in', COMPANIES)]).filtered(lambda c: c.x_studio_open)
+var2tmpl = {}
+for p in products:
+    for v in p.product_variant_ids:
+        var2tmpl[v.id] = p.id
+stock = {}
+for cfg in open_cfgs:
+    wh = cfg.picking_type_id.warehouse_id
+    if not wh or not var2tmpl:
+        continue
+    rows = env['stock.quant'].with_context(ctx).read_group(
+        [('product_id', 'in', list(var2tmpl)),
+         ('location_id', 'child_of', wh.view_location_id.id),
+         ('location_id.usage', '=', 'internal')],
+        ['quantity:sum'], ['product_id'], lazy=False)
+    for r in rows:
+        key = (var2tmpl[r['product_id'][0]], cfg.id)
+        stock[key] = stock.get(key, 0) + (r['quantity'] or 0)
+esc = lambda s: (s or '').replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+changed = 0
+for p in products:
+    cur = p.pos_invisible_ids
+    want = open_cfgs.filtered(lambda c: stock.get((p.id, c.id), 0) <= 0)
+    if set(cur.ids) == set(want.ids):
+        continue
+    added = (want - cur).mapped('name')
+    removed = (cur - want).mapped('name')
+    p.write({'pos_invisible_ids': [(6, 0, want.ids)]})
+    body = ('<p>Restricción automática de PdV de charms (categoría TPV %s) según stock: '
+            'en los PdV abiertos solo quedan sin restricción los que tienen stock en su almacén; '
+            'los PdV cerrados nunca se restringen.</p>' % POS_CATEG)
+    if added:
+        body += '<p><b>Restringidos (%s):</b> %s</p>' % (len(added), esc(', '.join(sorted(added))))
+    if removed:
+        body += '<p><b>Sin restricción (%s):</b> %s</p>' % (len(removed), esc(', '.join(sorted(removed))))
+    msg = p.message_post(body='-', message_type='comment', subtype_xmlid='mail.mt_note')
+    msg.sudo().write({'body': body})
+    changed += 1
+log('Charms restriction by stock: %s products checked, %s changed' % (len(products), changed))
+]]></field>
+    </record>
+
+    <!-- Runs every hour but only works at 11:00 and 23:00 Madrid time: a daily or
+         12-hour cron would move one hour with the daylight-saving change.
+         noupdate: an update of the module never moves its schedule or its user. -->
+    <data noupdate="1">
+        <record id="cron_restrict" model="ir.cron">
+            <field name="name">Charms: restringir PdV según stock (11:00 y 23:00)</field>
+            <field name="model_id" ref="product.model_product_template"/>
+            <field name="state">code</field>
+            <field name="code">if datetime.datetime.now(timezone('Europe/Madrid')).hour in (11, 23):
+    env.ref('gn_charms_pos_stock.action_restrict').run()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">1</field>
+            <field name="interval_type">hours</field>
+            <field name="numbercall">-1</field>
+            <field name="doall" eval="False"/>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+</odoo>
