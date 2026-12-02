@@ -22,6 +22,7 @@ migraciones sin rehacerlo a mano.
 | [`gn_entregas_parciales_base`](gn_entregas_parciales_base/) | 17.0 | Campos de entregas parciales. Solo para una base nueva o migrada. |
 | [`gn_purchase_account_rules`](gn_purchase_account_rules/) | 17.0 | Reglas contables de compra: cuenta de gasto e IVA por proveedor y producto en pedidos y facturas. En producción desde el 09/11/2026. Sirve igual para una base nueva. |
 | [`gn_launch_planner`](gn_launch_planner/) | 17.0 | Lanzamientos programados por fecha y hora (precios, TPV, categorías, combos, tarifas, nombres, archivar), con validación y Deshacer. Sustituye al «Planificador Master Data» de Studio (cron 168). En producción desde el 01/12/2026 (cron 205; el cron 168 de Studio está apagado). |
+| [`gn_archivar`](gn_archivar/) | 17.0 | Archivar / Desarchivar en modelos que no lo traen (de momento, los descuentos del TPV `pos.custom.discount`). En test desde el 01/12/2026; prod pendiente. |
 | [`gn_charms_pos_stock`](gn_charms_pos_stock/) | 17.0 | Charms: los oculta en las cajas de los PdV abiertos sin stock en su almacén, a las 11:00 y a las 23:00 de Madrid. Sustituye a la acción 1915 y al cron 207 hechos a mano el 01/12/2026. |
 | [`pos_combo_option_visibility`](pos_combo_option_visibility/) | 17.0 | TPV: el selector de opciones de combo respeta «Disponible en TPV». En producción (17.0.2.0.1). |
 | [`pos_combo_option_pos_restriction`](pos_combo_option_pos_restriction/) | 17.0 | TPV: oculta una opción de combo en las tiendas marcadas en «PdV» del producto. En producción (17.0.1.0.0). |
